@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfa-visual-lab"
+version = "0.1.0"
+description = "A Streamlit-based visual finance lab for CFA Level I concepts."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "plotly>=5.24",
+  "scipy>=1.13",
+  "streamlit>=1.42",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+]
+
+[tool.setuptools]
+py-modules = ["app"]
+
+[tool.setuptools.packages.find]
+include = ["models*", "utils*", "visualizations*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
